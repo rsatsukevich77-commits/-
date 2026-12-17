@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Небольшой опрос</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f5f7;
+      color: #1f2328;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 20px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button {
+      padding: 14px 16px;
+      font-size: 16px;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #eef2ff;
+      border-color: #4f46e5;
+    }
+    #result {
+      display: none;
+    }
+    #result img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-top: 12px;
+    }
+    #choice-text {
+      margin: 0;
+      font-size: 16px;
+      color: #57606a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="poll">
+      <h1>Ваш вопрос здесь?</h1>
+      <div class="options">
+        <button onclick="showPhoto('Вариант 1')">Вариант 1</button>
+        <button onclick="showPhoto('Вариант 2')">Вариант 2</button>
+        <button onclick="showPhoto('Вариант 3')">Вариант 3</button>
+      </div>
+    </div>
+
+    <div id="result">
+      <p id="choice-text"></p>
+      <img src="photo.jpg" alt="Фото после ответа">
+    </div>
+  </div>
+
+  <script>
+    function showPhoto(answer) {
+      document.getElementById('poll').style.display = 'none';
+      document.getElementById('choice-text').textContent = 'Спасибо! Вы выбрали: ' + answer;
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
